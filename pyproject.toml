@@ -32,9 +32,17 @@ classifiers = [
 [project.scripts]
 fuji-convert = "fujifilm_converter.cli:main"
 fujifilm-convert = "fujifilm_converter.cli:main"  # also available as the fuller name
+fuji-convert-gui = "fujifilm_converter.gui.app:main"
+fujifilm-convert-gui = "fujifilm_converter.gui.app:main"  # also available as the fuller name
+
+[project.optional-dependencies]
+gui = ["PySide6>=6.5", "PySide6-Fluent-Widgets>=1.5.0"]
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.setuptools.package-data]
+"fujifilm_converter.gui" = ["resource/qss/*/*.qss", "resource/images/*"]
 
 [project.urls]
 Homepage = "https://github.com/zintrulcre/fujifilm-converter"
